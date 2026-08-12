@@ -1,0 +1,446 @@
+/* =========================================
+   "INFRASTRUCTURE MATRIX" THEME
+========================================= */
+:root {
+  --bg-color: #050506; /* Carbon Black */
+  --surface: #0d0e10; /* Gunmetal Dark */
+  --surface-light: #141618;
+  --text-color: #a0a0a0;
+  --text-bright: #ffffff;
+  --primary-color: #00ff9d; /* Neon Green - Active */
+  --secondary-color: #00d4ff; /* Cyan - Network */
+  --accent-color: #ff0055; /* Red - Alert/Hardware */
+  --border-color: #1f2022;
+  --grid-line: rgba(0, 255, 157, 0.02);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  cursor: default;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  overflow-x: hidden;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+
+/* =========================================
+   GLOBAL EFFECTS (Scanline & Grid)
+========================================= */
+.grid-overlay {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background-image: 
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: -2;
+  pointer-events: none;
+}
+
+.scanline {
+  position: fixed;
+  top: 0; left: 0; width: 100%; height: 4px;
+  background: linear-gradient(to bottom, rgba(0, 255, 157, 0.1), transparent);
+  z-index: 50;
+  pointer-events: none;
+  animation: scan 6s linear infinite;
+}
+
+@keyframes scan {
+  0% { top: -10%; }
+  100% { top: 110%; }
+}
+
+/* =========================================
+   NAVBAR
+========================================= */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 5%;
+  backdrop-filter: blur(12px);
+  background: rgba(5, 5, 6, 0.85);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 100;
+}
+
+.nav-logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: var(--text-bright);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+.logo-bracket { color: var(--primary-color); }
+.nav-status { 
+  font-size: 0.65rem; 
+  color: var(--primary-color); 
+  background: rgba(0, 255, 157, 0.1); 
+  padding: 0.2rem 0.5rem; 
+  border: 1px solid var(--primary-color);
+  border-radius: 2px;
+  letter-spacing: 1px;
+}
+
+.nav-links { display: flex; gap: 1.5rem; }
+.nav-links a {
+  color: var(--text-color);
+  text-decoration: none;
+  font-size: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--primary-color); text-shadow: 0 0 8px var(--primary-color); }
+
+/* =========================================
+   HERO SECTION (Fixed & Optimized)
+========================================= */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 6rem 1rem 0 1rem; /* Added top padding to clear navbar */
+  position: relative;
+  overflow-x: hidden; /* Prevents horizontal scrolling */
+}
+
+.core-wrapper {
+  width: 120px;
+  height: 120px;
+  position: relative;
+  margin-bottom: 3rem; /* Increased space so it doesn't overlap the name */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.core-svg {
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  animation: spin 20s linear infinite;
+}
+
+.reverse-spin { animation: spin 15s linear infinite reverse; }
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.core-center {
+  font-size: 1.8rem;
+  color: var(--primary-color);
+  z-index: 2;
+  filter: drop-shadow(0 0 10px var(--primary-color));
+  animation: pulseScale 3s ease-in-out infinite;
+}
+
+@keyframes pulseScale {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* FIX FOR OVERLAPPING NAME */
+.hero-name {
+  font-size: clamp(1.8rem, 5vw, 3.2rem);
+  font-weight: 800;
+  color: var(--text-bright);
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  max-width: 900px;
+  word-spacing: 5px;
+  /* Ensures text breaks properly if needed */
+  word-break: break-word; 
+}
+
+.hero-title {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  color: var(--secondary-color);
+  font-family: 'JetBrains Mono', monospace;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 0 10px rgba(0, 212, 255, 0.4);
+}
+
+.hero-desc {
+  max-width: 600px;
+  margin: 0 auto 2.5rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--text-color);
+}
+
+.hero-links { 
+  display: flex; 
+  gap: 1.5rem; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+}
+
+.btn-primary, .btn-secondary {
+  padding: 0.8rem 1.5rem;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.btn-primary {
+  background: var(--primary-color);
+  color: #000;
+  border: 1px solid var(--primary-color);
+  box-shadow: 0 0 15px rgba(0, 255, 157, 0.2);
+}
+.btn-primary:hover {
+  background: transparent;
+  color: var(--primary-color);
+  box-shadow: 0 0 20px rgba(0, 255, 157, 0.4);
+}
+
+.btn-secondary {
+  border: 1px solid var(--surface-light);
+  color: var(--text-bright);
+  background: var(--surface);
+}
+.btn-secondary:hover {
+  border-color: var(--secondary-color);
+  color: var(--secondary-color);
+  box-shadow: 0 0 15px rgba(0, 212, 255, 0.2);
+}
+
+/* =========================================
+   SECTIONS & HEADERS
+========================================= */
+.section-wrapper {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.section-wrapper.is-visible { opacity: 1; transform: translateY(0); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 5rem 1rem; }
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.header-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--bg-color);
+  background: var(--primary-color);
+  padding: 0.2rem 0.5rem;
+  border-radius: 2px;
+  font-weight: 800;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  color: var(--text-bright);
+  font-family: 'JetBrains Mono', monospace;
+  letter-spacing: 1px;
+}
+
+.header-line {
+  flex-grow: 1;
+  height: 1px;
+  background: linear-gradient(90deg, var(--border-color), transparent);
+}
+
+/* =========================================
+   "SERVER BLADE" CARD DESIGN
+========================================= */
+.server-blade {
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  padding: 1.5rem;
+  position: relative;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* Hardware Screws in corners */
+.server-blade::after {
+  content: '';
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 6px; height: 6px;
+  background: var(--bg-color);
+  border: 1px solid var(--surface-light);
+  border-radius: 50%;
+  box-shadow: 
+    -145px 0 0 -1px var(--bg-color), 
+    -145px 0 0 0 var(--surface-light);
+}
+
+/* LED Light on left side */
+.blade-led {
+  position: absolute;
+  left: 12px; top: 12px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-color);
+  box-shadow: 0 0 5px var(--accent-color);
+  opacity: 0.5;
+}
+
+.blade-led.active {
+  background: var(--primary-color);
+  box-shadow: 0 0 8px var(--primary-color);
+  opacity: 1;
+  animation: blinkLed 2s infinite;
+}
+
+@keyframes blinkLed {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.server-blade:hover {
+  border-color: var(--primary-color);
+  background: var(--surface-light);
+  transform: translateX(10px); /* Simulates pulling out a server blade */
+  box-shadow: -10px 0 20px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================================
+   ABOUT & STATS
+========================================= */
+.about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; }
+.about-text { padding: 2rem 2rem 2rem 2.5rem; }
+.about-text p { font-size: 1rem; line-height: 1.7; color: var(--text-color); }
+.stats-card { display: flex; flex-direction: column; justify-content: center; gap: 1.5rem; padding: 2rem 2rem 2rem 2.5rem; }
+.stat-item { display: flex; align-items: center; gap: 1rem; }
+.stat-icon { font-size: 1.2rem; color: var(--secondary-color); background: rgba(0, 212, 255, 0.1); padding: 0.8rem; border-radius: 4px; }
+.stat-item h4 { font-size: 0.7rem; color: var(--text-color); text-transform: uppercase; margin-bottom: 0.2rem; font-family: 'JetBrains Mono', monospace; }
+.stat-item p { font-size: 0.95rem; color: var(--text-bright); font-weight: 600; }
+
+/* =========================================
+   SKILLS & PROJECTS
+========================================= */
+.skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; }
+.skill-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding-top: 2rem; }
+.skill-icon { font-size: 2.5rem; margin-bottom: 1rem; color: var(--text-color); transition: color 0.3s, transform 0.3s; }
+.skill-card:hover .skill-icon { color: var(--primary-color); transform: scale(1.1); }
+.skill-card h4 { color: var(--text-bright); margin-bottom: 0.5rem; font-size: 1.1rem; }
+.skill-card p { color: var(--text-color); font-size: 0.85rem; line-height: 1.5; }
+
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+.project-card { padding-top: 2rem; }
+.project-header { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.8rem; }
+.proj-icon { font-size: 1.5rem; color: var(--secondary-color); }
+.project-card h4 { color: var(--text-bright); font-size: 1.1rem; }
+.tech-stack { font-size: 0.75rem; color: var(--primary-color); font-family: 'JetBrains Mono', monospace; margin-bottom: 1rem; opacity: 0.8; }
+.project-card p { font-size: 0.9rem; color: var(--text-color); line-height: 1.6; }
+
+/* =========================================
+   EXPERIENCE & EDUCATION
+========================================= */
+.full-timeline { padding: 2.5rem 2.5rem 2.5rem 3rem; }
+.exp-item { margin-bottom: 2rem; border-left: 2px solid var(--border-color); padding-left: 1.5rem; position: relative; }
+.exp-item::before {
+  content: '>';
+  position: absolute; left: -8px; top: -2px;
+  color: var(--primary-color);
+  background: var(--surface);
+  padding: 0 4px;
+  font-weight: bold;
+  font-family: 'JetBrains Mono', monospace;
+}
+.exp-item h4 { color: var(--text-bright); font-size: 1.1rem; }
+.date { color: var(--secondary-color); font-size: 0.85rem; margin: 0.3rem 0 0.8rem 0; display: block; font-family: 'JetBrains Mono', monospace; }
+.exp-item ul { padding-left: 1.2rem; color: var(--text-color); font-size: 0.9rem; }
+.exp-item li { margin-bottom: 0.5rem; line-height: 1.5; }
+
+.edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.edu-grid .server-blade { padding-top: 2rem; }
+.edu-grid h4 { color: var(--text-bright); font-size: 1.1rem; margin-top: 0.5rem; }
+.edu-grid p { color: var(--text-color); font-size: 0.9rem; margin-bottom: 0.3rem; }
+.edu-grid hr { border: 0; border-top: 1px solid var(--border-color); margin: 1rem 0; }
+.cert-list { list-style: none; padding: 0; }
+.cert-list li { color: var(--text-color); margin-bottom: 0.8rem; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; }
+.check-mark { color: var(--primary-color); font-weight: bold; }
+
+/* =========================================
+   CONNECT & FOOTER
+========================================= */
+.connect-card { text-align: center; padding: 2.5rem; padding-top: 3rem; }
+.social-desc { color: var(--secondary-color); margin-bottom: 2.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+.social-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.2rem; }
+.social-item {
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  text-decoration: none; color: var(--text-color);
+  padding: 1.5rem 1rem; border-radius: 4px;
+  background: var(--bg-color);
+  border: 1px solid var(--border-color);
+  transition: all 0.3s ease;
+}
+.social-item:hover {
+  border-color: var(--secondary-color);
+  background: var(--surface-light);
+  transform: translateY(-5px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+.social-item:hover .social-icon { color: var(--primary-color); }
+.social-icon { font-size: 2rem; color: var(--text-color); transition: color 0.3s; }
+.social-item span { font-weight: 600; font-size: 0.95rem; color: var(--text-bright); }
+.social-item small { color: var(--text-color); font-size: 0.75rem; font-family: 'JetBrains Mono', monospace; }
+
+.footer {
+  text-align: center;
+  padding: 2rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: 3rem;
+  color: var(--text-color);
+  font-size: 0.85rem;
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+@media (max-width: 900px) {
+  .about-grid, .edu-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .nav-links a { display: none; }
+  .nav-status { display: none; }
+  .hero-links { flex-direction: column; width: 100%; max-width: 300px; margin: 0 auto; }
+  .btn-primary, .btn-secondary { justify-content: center; }
+  .server-blade:hover { transform: none; } /* Disable eject effect on mobile */
+}
